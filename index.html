@@ -114,8 +114,8 @@
       #mvid.on { opacity: 1; pointer-events: auto; }
       #mvid video { max-width: min(94vw, 1000px); max-height: 80vh; border-radius: 12px; box-shadow: 0 20px 80px rgba(0,0,0,.7); background: #000; }
       /* ---------- letter opening: envelope, wax seal, flap, folded sheet */
-      #oenv { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(70, 24, 44, .55), rgba(10, 6, 16, .8)); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .7s, visibility 0s .7s; }
-      #oenv.on { opacity: 1; visibility: visible; transition: opacity .6s; }
+      #oenv { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(78, 28, 50, .98), rgba(24, 10, 24, .99)); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .7s, visibility 0s .7s; }
+      #oenv.on { opacity: 1; visibility: visible; transition: opacity .2s; }
       .oe { --w: min(80vw, 540px); width: var(--w); height: calc(var(--w) * .64); position: relative; perspective: 1400px; transform: translateY(-50px) scale(.85); opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
       #oenv.on .oe { transform: none; opacity: 1; }
       .oe > * { position: absolute; inset: 0; }

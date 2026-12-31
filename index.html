@@ -113,6 +113,31 @@
       #mvid { position: fixed; z-index: 13; inset: 0; display: grid; place-items: center; padding: 20px 20px 90px; opacity: 0; pointer-events: none; transition: opacity .8s; }
       #mvid.on { opacity: 1; pointer-events: auto; }
       #mvid video { max-width: min(94vw, 1000px); max-height: 80vh; border-radius: 12px; box-shadow: 0 20px 80px rgba(0,0,0,.7); background: #000; }
+      /* ---------- letter opening: envelope, wax seal, flap, folded sheet */
+      #oenv { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(70, 24, 44, .55), rgba(10, 6, 16, .8)); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .7s, visibility 0s .7s; }
+      #oenv.on { opacity: 1; visibility: visible; transition: opacity .6s; }
+      .oe { --w: min(80vw, 540px); width: var(--w); height: calc(var(--w) * .64); position: relative; perspective: 1400px; transform: translateY(-50px) scale(.85); opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
+      #oenv.on .oe { transform: none; opacity: 1; }
+      .oe > * { position: absolute; inset: 0; }
+      .oe-back { background: linear-gradient(#e9a3a8, #d9778a); border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      .oe-sheet { inset: auto 4% 5% 4%; height: 90%; z-index: 2; transition: transform 1.2s cubic-bezier(.3,.7,.2,1); transform-origin: 50% 100%; transform-style: preserve-3d; }
+      .oe-sheet.rise { transform: translateY(-58%) scale(1.1); }
+      .oe-sheet.unfold { transform: translateY(-34%) scale(1.55); z-index: 6; }
+      .sh { position: absolute; left: 0; right: 0; height: 50%; background: linear-gradient(#fff4ea, #ffd3d2); border: 1px solid rgba(214,100,125,.45); color: #c23a5a; font: 700 clamp(1.4rem, 5vw, 2.4rem)/1 Caveat, cursive; display: grid; place-items: center; backface-visibility: visible; }
+      .sh-main { bottom: 0; background-image: repeating-linear-gradient(transparent 0 15px, rgba(214,100,125,.18) 15px 16px), linear-gradient(#fff4ea, #ffd3d2); }
+      .sh-top { bottom: 50%; transform-origin: 50% 100%; transform: rotateX(-178deg); transition: transform 1.4s cubic-bezier(.3,.7,.2,1); }
+      .oe-sheet.unfold .sh-top { transform: none; }
+      .oe-front { z-index: 3; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(#f6bcc0, #e48b9b); border-radius: 10px; }
+      .oe-flap { z-index: 4; clip-path: polygon(0 0, 100% 0, 50% 58%); background: linear-gradient(#f7c4c8, #ea9aa8); transform-origin: 50% 0; transition: transform 1s cubic-bezier(.3,.7,.2,1); }
+      .oe.open .oe-flap { transform: rotateX(180deg); }
+      .oe.open2 .oe-flap { z-index: 1; }
+      .oe-seal { inset: auto; left: 50%; top: 58%; width: 66px; height: 66px; margin: -33px 0 0 -33px; z-index: 5; display: flex; transition: opacity .5s; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+      .oe-seal i { flex: 1; background: radial-gradient(circle at 30% 30%, #e0526b, #a82a44); transition: transform .5s cubic-bezier(.3,.9,.3,1); }
+      .oe-seal i:first-child { border-radius: 33px 0 0 33px; } .oe-seal i:last-child { border-radius: 0 33px 33px 0; }
+      .oe-seal::after { content: '♥'; position: absolute; inset: 0; display: grid; place-items: center; color: #ffd6dd; font-size: 26px; transition: opacity .3s; }
+      .oe-seal.crack i:first-child { transform: translate(-16px, 7px) rotate(-20deg); } .oe-seal.crack i:last-child { transform: translate(16px, -5px) rotate(24deg); } .oe-seal.crack::after { opacity: 0; }
+      .oe-seal.gone { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { #oenv { display: none; } }
       @media (prefers-reduced-motion: reduce) {
         #intro, #controls, #begin { transition: none; }
       }
@@ -135,6 +160,7 @@
       </div>
     </section>
 
+        <div id="oenv" aria-hidden="true"><div class="oe"><div class="oe-back"></div><div class="oe-sheet"><div class="sh sh-top"></div><div class="sh sh-main">С Новым годом ♥</div></div><div class="oe-front"></div><div class="oe-flap"></div><div class="oe-seal"><i></i><i></i></div></div></div>
     <div id="greet"></div>
     <span aria-hidden="true" style="position:absolute;left:-9999px;font-family:Caveat;font-weight:700">Ёё Өө Үү абвгд</span>
     <button id="mclose" type="button" aria-label="Закрыть">×</button>
@@ -186,6 +212,25 @@
         const go = () => { if (!document.body.classList.contains('playing')) a.play().catch(() => {}); };
         go();
         ['pointerdown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, () => { go(); }, { once: true, capture: true }));
+      })();
+    </script>
+    <script>
+      // letter opening: crack the seal, open the flap, lift the folded sheet and unfold it; then fade into the 3D letter
+      (() => {
+        const $ = s => document.querySelector(s), ov = $('#oenv'), oe = $('.oe'), seal = $('.oe-seal'), sheet = $('.oe-sheet');
+        let T = [];
+        const at = (ms, f) => T.push(setTimeout(f, ms));
+        const reset = () => { oe.classList.remove('open', 'open2'); seal.classList.remove('crack', 'gone'); sheet.classList.remove('rise', 'unfold'); };
+        addEventListener('mem:letter', e => {
+          T.forEach(clearTimeout); T = [];
+          if (e.detail === 'open') {
+            reset(); ov.classList.add('on');
+            at(1100, () => seal.classList.add('crack')); at(1700, () => seal.classList.add('gone'));
+            at(1900, () => oe.classList.add('open')); at(2400, () => oe.classList.add('open2'));
+            at(3000, () => sheet.classList.add('rise')); at(4400, () => sheet.classList.add('unfold'));
+            at(6200, () => ov.classList.remove('on'));
+          } else { ov.classList.remove('on'); at(800, reset); }
+        });
       })();
     </script>
   </body>

@@ -101,8 +101,10 @@
       /* ---------- Mongolian greeting + letter */
       #greet { position: fixed; z-index: 9; left: 0; right: 0; top: max(4vh, 24px); padding: 0 24px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 2.5s ease 3s; font: italic 300 clamp(1.1rem, 3vw, 1.8rem)/1.4 var(--display); color: var(--ink); text-shadow: 0 0 30px rgba(217,173,92,.45); }
       body.playing #greet { opacity: 1; }
+      body.focused #greet { opacity: 0 !important; transition: opacity .4s !important; }
       #mclose { position: fixed; z-index: 14; top: max(16px, env(safe-area-inset-top, 0px)); right: 16px; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; font-size: 26px; line-height: 1; color: var(--gold); background: rgba(10,12,18,.65); border: 1px solid rgba(217,173,92,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .5s; }
-      body.focused #mclose { opacity: 1; pointer-events: auto; }
+      body.focused body.focused #greet { opacity: 0 !important; transition: opacity .4s !important; }
+      #mclose { opacity: 1; pointer-events: auto; }
       #mcap { position: fixed; z-index: 12; left: 0; right: 0; bottom: max(5vh, 28px); padding: 0 24px; text-align: center; font: italic 300 clamp(1rem, 2.6vw, 1.4rem)/1.5 var(--display); color: var(--ink); text-shadow: 0 2px 20px #000; pointer-events: none; opacity: 0; transition: opacity .8s; }
       #mcap.on { opacity: 1; }
       #mhint { position: fixed; z-index: 12; left: 0; right: 0; bottom: max(3.5vh, 20px); text-align: center; font: 400 .8rem var(--body); letter-spacing: .2em; color: var(--gold); pointer-events: none; opacity: 0; transition: opacity 1.4s; text-shadow: 0 0 14px rgba(0,0,0,.8); }
@@ -114,7 +116,7 @@
         #intro, #controls, #begin { transition: none; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-v12.js"></script>
+    <script type="module" crossorigin src="./assets/index-v13.js"></script>
   </head>
   <body>
     <div id="app"></div>

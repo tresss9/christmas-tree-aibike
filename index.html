@@ -119,7 +119,7 @@
       .oe { --w: min(80vw, 540px); width: var(--w); height: calc(var(--w) * .64); position: relative; perspective: 1400px; transform: translateY(-50px) scale(.85); opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
       #oenv.on .oe { transform: none; opacity: 1; }
       .oe > * { position: absolute; inset: 0; }
-      .oe-back { background: linear-gradient(#e9a3a8, #d9778a); border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      .oe-back { background: linear-gradient(#f0d3de, #ebc5d3); border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
       .oe-sheet { inset: auto 4% 5% 4%; height: 90%; z-index: 2; transition: transform 1.2s cubic-bezier(.3,.7,.2,1); transform-origin: 50% 100%; transform-style: preserve-3d; }
       .oe-sheet.rise { transform: translateY(-58%) scale(1.1); }
       .oe-sheet.unfold { transform: translateY(-34%) scale(1.55); z-index: 6; }
@@ -127,14 +127,14 @@
       .sh-main { bottom: 0; background-image: repeating-linear-gradient(transparent 0 15px, rgba(214,100,125,.18) 15px 16px), linear-gradient(#fff4ea, #ffd3d2); }
       .sh-top { bottom: 50%; transform-origin: 50% 100%; transform: rotateX(-178deg); transition: transform 1.4s cubic-bezier(.3,.7,.2,1); }
       .oe-sheet.unfold .sh-top { transform: none; }
-      .oe-front { z-index: 3; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(#f6bcc0, #e48b9b); border-radius: 10px; }
-      .oe-flap { z-index: 4; clip-path: polygon(0 0, 100% 0, 50% 58%); background: linear-gradient(#f7c4c8, #ea9aa8); transform-origin: 50% 0; transition: transform 1s cubic-bezier(.3,.7,.2,1); }
+      .oe-front { z-index: 3; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(#f9e3ea, #f4d2dd); border-radius: 10px; }
+      .oe-flap { z-index: 4; clip-path: polygon(0 0, 100% 0, 50% 58%); background: linear-gradient(#fdf2f5, #f6dde5); transform-origin: 50% 0; transition: transform 1s cubic-bezier(.3,.7,.2,1); }
       .oe.open .oe-flap { transform: rotateX(180deg); }
       .oe.open2 .oe-flap { z-index: 1; }
       .oe-seal { inset: auto; left: 50%; top: 58%; width: 66px; height: 66px; margin: -33px 0 0 -33px; z-index: 5; display: flex; transition: opacity .5s; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
-      .oe-seal i { flex: 1; background: radial-gradient(circle at 30% 30%, #e0526b, #a82a44); transition: transform .5s cubic-bezier(.3,.9,.3,1); }
+      .oe-seal i { flex: 1; background: radial-gradient(circle at 30% 30%, #e3b968, #c4954a); box-shadow: inset 0 0 0 5px rgba(245,214,140,.6); transition: transform .5s cubic-bezier(.3,.9,.3,1); }
       .oe-seal i:first-child { border-radius: 33px 0 0 33px; } .oe-seal i:last-child { border-radius: 0 33px 33px 0; }
-      .oe-seal::after { content: '♥'; position: absolute; inset: 0; display: grid; place-items: center; color: #ffd6dd; font-size: 26px; transition: opacity .3s; }
+      .oe-seal::after { content: '★'; position: absolute; inset: 0; display: grid; place-items: center; color: #faeaaa; font-size: 28px; transition: opacity .3s; }
       .oe-seal.crack i:first-child { transform: translate(-16px, 7px) rotate(-20deg); } .oe-seal.crack i:last-child { transform: translate(16px, -5px) rotate(24deg); } .oe-seal.crack::after { opacity: 0; }
       .oe-seal.gone { opacity: 0; }
       @media (prefers-reduced-motion: reduce) { #oenv { display: none; } }
@@ -142,7 +142,7 @@
         #intro, #controls, #begin { transition: none; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-v17.js"></script>
+    <script type="module" crossorigin src="./assets/index-v18.js"></script>
   </head>
   <body>
     <div id="app"></div>

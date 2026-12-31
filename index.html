@@ -20,6 +20,7 @@
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans:wght@400;500&display=swap" />
     <style>
       /* Layout: one full-screen WebGL scene; an intro card sits on top until the viewer opens it. */
@@ -116,7 +117,7 @@
         #intro, #controls, #begin { transition: none; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-v13.js"></script>
+    <script type="module" crossorigin src="./assets/index-v15.js"></script>
   </head>
   <body>
     <div id="app"></div>
@@ -135,6 +136,7 @@
     </section>
 
     <div id="greet"></div>
+    <span aria-hidden="true" style="position:absolute;left:-9999px;font-family:Caveat;font-weight:700">Ёё Өө Үү абвгд</span>
     <button id="mclose" type="button" aria-label="Закрыть">×</button>
     <div id="mcap"></div>
     <div id="mhint">Нажимай на фото, письмо и подарок ✦</div>
@@ -175,6 +177,15 @@
           }
           requestAnimationFrame(tick);
         })(last);
+      })();
+    </script>
+    <script>
+      // intro music: browsers only allow sound after a first tap/click/key, so start then (and try right away in case it is allowed)
+      (() => {
+        const a = window.__intro = new Audio('last-christmas.mp3'); a.loop = true; a.volume = 0.7;
+        const go = () => { if (!document.body.classList.contains('playing')) a.play().catch(() => {}); };
+        go();
+        ['pointerdown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, () => { go(); }, { once: true, capture: true }));
       })();
     </script>
   </body>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>С Новым годом, Айбике!</title>
+    <meta name="description" content="От Мунх-Оргила: для тебя приготовлен особенный подарок ✦" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="💌 С Новым годом, Айбике!" />
+    <meta property="og:description" content="От Мунх-Оргила: для тебя приготовлен особенный подарок ✦" />
+    <meta property="og:image" content="https://tresss9.github.io/christmas-tree-aibike/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://tresss9.github.io/christmas-tree-aibike/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="💌 С Новым годом, Айбике!" />
+    <meta name="twitter:description" content="От Мунх-Оргила: для тебя приготовлен особенный подарок ✦" />
+    <meta name="twitter:image" content="https://tresss9.github.io/christmas-tree-aibike/og.jpg" />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans:wght@400;500&display=swap" />
+    <style>
+      /* Layout: one full-screen WebGL scene; an intro card sits on top until the viewer opens it. */
+      :root {
+        color-scheme: dark;
+        --night: #030409;
+        --ink: #f3e7cf;          /* warm candle-lit text */
+        --ink-dim: #b9a98c;
+        --gold: #d9ad5c;
+        --gold-deep: #9a6f2a;
+        --glass: rgba(18, 20, 28, 0.55);
+        --display: 'Noto Serif', Georgia, serif;
+        --body: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      }
+      html, body { height: 100%; margin: 0; background: var(--night); color: var(--ink); overflow: hidden; font-family: var(--body); }
+      #app, #app canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+      /* ---------- intro card */
+      #intro {
+        position: fixed; inset: 0; z-index: 20;
+        display: grid; place-items: center;
+        padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+        background: var(--night);
+        transition: opacity 1.6s ease, visibility 0s linear 1.6s;
+      }
+      #intro::before { content: ''; position: absolute; inset: -6px; z-index: 0; background: radial-gradient(ellipse at 50% 60%, rgba(60, 38, 12, 0.22), transparent 60%), linear-gradient(rgba(3, 4, 12, 0.35), rgba(3, 4, 12, 0.72)), url('bg.jpg') center / cover; filter: blur(1.5px); }
+      .card::before { content: ''; position: absolute; inset: -70px -90px; z-index: -1; background: radial-gradient(ellipse at center, rgba(3, 5, 14, 0.62), rgba(3, 5, 14, 0) 70%); pointer-events: none; }
+      body.playing #intro { opacity: 0; visibility: hidden; pointer-events: none; }
+      #introSnow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 34rem; }
+      .intro-photo { width: clamp(120px, 22vw, 170px); height: clamp(120px, 22vw, 170px); border-radius: 50%; object-fit: cover; object-position: 58% 30%; filter: brightness(1.25) contrast(.95) saturate(.9) hue-rotate(-6deg); border: 1px solid rgba(217,173,92,.5); box-shadow: 0 0 0 6px rgba(217,173,92,.06), 0 0 50px rgba(217,173,92,.22), 0 12px 40px rgba(0,0,0,.55); animation: introIn 1.6s ease both; }
+      @keyframes introIn { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+      .eyebrow {
+        font: 500 0.72rem/1 var(--body); letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold);
+      }
+      h1 {
+        margin: 0; font: italic 300 clamp(2.2rem, 8vw, 4.6rem)/1.15 var(--display); color: var(--ink);
+        text-wrap: balance; text-shadow: 0 0 40px rgba(217, 173, 92, 0.35);
+      }
+      .lede { margin: 0 0 6px; max-width: 26rem; font: 500 1.02rem/1.6 var(--body); color: #e6d8bb; text-shadow: 0 1px 14px rgba(0,0,0,.8); text-wrap: balance; }
+      #begin {
+        margin-top: 14px; display: inline-flex; align-items: center; gap: 12px;
+        padding: 15px 30px; border-radius: 999px; cursor: pointer;
+        font: 500 0.82rem/1 var(--body); letter-spacing: 0.2em; text-transform: uppercase;
+        color: #1c1306; background: linear-gradient(180deg, #f1cf86, var(--gold) 55%, var(--gold-deep));
+        border: 0; box-shadow: 0 0 0 1px rgba(255, 230, 170, 0.35) inset, 0 10px 40px rgba(217, 173, 92, 0.28);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+      }
+      #begin:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 230, 170, 0.5) inset, 0 14px 50px rgba(217, 173, 92, 0.42); }
+      #begin:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+      #begin:disabled { opacity: 0.55; cursor: progress; }
+      #begin .when-loading { display: inline; }
+      #begin .when-ready { display: none; }
+      body.ready #begin .when-loading { display: none; }
+      body.ready #begin .when-ready { display: inline; }
+      .note { font: 400 0.75rem/1.4 var(--body); color: var(--ink-dim); opacity: 0.75; letter-spacing: 0.04em; }
+
+      /* ---------- in-scene controls */
+      #controls {
+        position: fixed; z-index: 10; display: flex; gap: 10px;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        opacity: 0; pointer-events: none; transition: opacity 1.5s ease 2s;
+      }
+      body.playing #controls { opacity: 1; pointer-events: auto; }
+      #controls button {
+        width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+        color: var(--ink); background: var(--glass); border: 1px solid rgba(243, 231, 207, 0.16);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+      #controls button:hover { background: rgba(40, 34, 24, 0.7); border-color: rgba(217, 173, 92, 0.5); }
+      #controls button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+      #controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      #mute .off { display: none; }
+      #mute[aria-pressed='true'] .on { display: none; }
+      #mute[aria-pressed='true'] .off { display: inline; }
+
+      /* ---------- Mongolian greeting + letter */
+      #greet { position: fixed; z-index: 9; left: 0; right: 0; top: max(4vh, 24px); padding: 0 24px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 2.5s ease 3s; font: italic 300 clamp(1.1rem, 3vw, 1.8rem)/1.4 var(--display); color: var(--ink); text-shadow: 0 0 30px rgba(217,173,92,.45); }
+      body.playing #greet { opacity: 1; }
+      #mclose { position: fixed; z-index: 14; top: max(16px, env(safe-area-inset-top, 0px)); right: 16px; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; font-size: 26px; line-height: 1; color: var(--gold); background: rgba(10,12,18,.65); border: 1px solid rgba(217,173,92,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .5s; }
+      body.focused #mclose { opacity: 1; pointer-events: auto; }
+      #mcap { position: fixed; z-index: 12; left: 0; right: 0; bottom: max(5vh, 28px); padding: 0 24px; text-align: center; font: italic 300 clamp(1rem, 2.6vw, 1.4rem)/1.5 var(--display); color: var(--ink); text-shadow: 0 2px 20px #000; pointer-events: none; opacity: 0; transition: opacity .8s; }
+      #mcap.on { opacity: 1; }
+      #mhint { position: fixed; z-index: 12; left: 0; right: 0; bottom: max(3.5vh, 20px); text-align: center; font: 400 .8rem var(--body); letter-spacing: .2em; color: var(--gold); pointer-events: none; opacity: 0; transition: opacity 1.4s; text-shadow: 0 0 14px rgba(0,0,0,.8); }
+      body.hintOn #mhint { opacity: .85; }
+      #mvid { position: fixed; z-index: 13; inset: 0; display: grid; place-items: center; padding: 20px 20px 90px; opacity: 0; pointer-events: none; transition: opacity .8s; }
+      #mvid.on { opacity: 1; pointer-events: auto; }
+      #mvid video { max-width: min(94vw, 1000px); max-height: 80vh; border-radius: 12px; box-shadow: 0 20px 80px rgba(0,0,0,.7); background: #000; }
+      @media (prefers-reduced-motion: reduce) {
+        #intro, #controls, #begin { transition: none; }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-v6.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <section id="intro" aria-labelledby="intro-title">
+      <canvas id="introSnow" aria-hidden="true"></canvas>
+      <div class="card">
+        <img class="intro-photo" src="photos/01.jpg" alt="" width="150" height="150" />
+        <h1 id="intro-title">С Новым годом</h1>
+        <p class="lede">Маленькая ёлка, выращенная для тебя: огни, снег и музыка. Включи звук и смотри.</p>
+        <button id="begin" type="button" disabled>
+          <span class="when-loading">Ёлка растёт…</span>
+          <span class="when-ready">Открыть подарок</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="greet"></div>
+    <button id="mclose" type="button" aria-label="Закрыть">×</button>
+    <div id="mcap"></div>
+    <div id="mhint">Нажимай на фото, письмо и подарок ✦</div>
+    <div id="mvid"><video id="mvidEl" controls playsinline preload="none"></video></div>
+
+    </div>
+
+    <div id="controls">
+      <button id="mute" type="button" aria-pressed="false" aria-label="Выключить звук">
+        <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M17 9.5l5 5M22 9.5l-5 5" /></svg>
+      </button>
+      <button id="replay" type="button" aria-label="Смотреть снова">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3 4v5h5" /></svg>
+      </button>
+    </div>
+
+
+    <script>
+      // falling snow on the intro screen; stops once the show starts
+      (() => {
+        const c = document.getElementById('introSnow'), x = c.getContext('2d');
+        let W, H, D, flakes = [], last = performance.now();
+        const size = () => { D = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * D; c.height = H * D; };
+        size(); addEventListener('resize', size);
+        const N = matchMedia('(prefers-reduced-motion: reduce)').matches ? 40 : 170;
+        for (let i = 0; i < N; i++) flakes.push({ x: Math.random(), y: Math.random(), z: Math.random(), p: Math.random() * 6.28 });
+        (function tick(now) {
+          if (document.body.classList.contains('playing')) return;
+          const dt = Math.min((now - last) / 1000, 0.05); last = now;
+          x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
+          for (const f of flakes) {
+            f.y += (0.018 + f.z * 0.05) * dt * 4; f.p += dt * (0.6 + f.z);
+            if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+            const px = (f.x + Math.sin(f.p) * 0.012) * W, py = f.y * H, r = 0.8 + f.z * 2.6;
+            x.fillStyle = `rgba(235,240,255,${0.35 + f.z * 0.55})`;
+            x.beginPath(); x.arc(px, py, r, 0, 6.283); x.fill();
+          }
+          requestAnimationFrame(tick);
+        })(last);
+      })();
+    </script>
+  </body>
+</html>
